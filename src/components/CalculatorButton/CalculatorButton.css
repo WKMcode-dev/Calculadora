@@ -1,0 +1,163 @@
+/* src/components/CalculatorButton/CalculatorButton.css */
+
+.calculator-button {
+  min-width: 0;
+  min-height: 64px;
+
+  display: grid;
+  place-items: center;
+
+  padding: 0.75rem;
+
+  background: var(--surface-hover);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+
+  color: var(--text);
+
+  font-size: 1.25rem;
+  font-weight: 600;
+
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+
+  transition:
+    transform var(--transition),
+    background-color var(--transition),
+    border-color var(--transition),
+    color var(--transition),
+    box-shadow var(--transition);
+}
+
+.calculator-button:hover {
+  transform: translateY(-2px);
+
+  border-color: var(--primary);
+
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+.calculator-button:active {
+  transform: translateY(0) scale(0.96);
+
+  box-shadow: none;
+}
+
+.calculator-button:focus-visible {
+  outline: 3px solid color-mix(
+    in srgb,
+    var(--primary) 35%,
+    transparent
+  );
+
+  outline-offset: 2px;
+}
+
+.calculator-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+
+  transform: none;
+  box-shadow: none;
+}
+
+.calculator-button--operator.calculator-button--active {
+  background: var(--primary);
+  border-color: var(--primary);
+
+  color: #ffffff;
+
+  box-shadow:
+    0 8px 22px color-mix(
+      in srgb,
+      var(--primary) 30%,
+      transparent
+    );
+}
+
+.calculator-button--operator.calculator-button--active:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+/* =========================================
+   VARIANTS
+========================================= */
+
+.calculator-button--number {
+  background: var(--surface-hover);
+  color: var(--text);
+}
+
+.calculator-button--action {
+  background: var(--background);
+
+  color: var(--primary);
+}
+
+.calculator-button--operator {
+  background: color-mix(
+    in srgb,
+    var(--primary) 14%,
+    var(--surface)
+  );
+
+  border-color: color-mix(
+    in srgb,
+    var(--primary) 35%,
+    var(--border)
+  );
+
+  color: var(--primary);
+}
+
+.calculator-button--operator:hover {
+  background: color-mix(
+    in srgb,
+    var(--primary) 22%,
+    var(--surface)
+  );
+}
+
+.calculator-button--equals {
+  background: var(--primary);
+  border-color: var(--primary);
+
+  color: #ffffff;
+
+  box-shadow:
+    0 10px 24px color-mix(
+      in srgb,
+      var(--primary) 30%,
+      transparent
+    );
+}
+
+.calculator-button--equals:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+
+/* =========================================
+   GRID
+========================================= */
+
+.calculator-button--span-2 {
+  grid-column: span 2;
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+  .calculator-button {
+    min-height: 58px;
+
+    padding: 0.6rem;
+
+    font-size: 1.1rem;
+    border-radius: var(--radius-sm);
+  }
+}
